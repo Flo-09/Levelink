@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#121119">
+<meta name="theme-color" content="#10121c">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Levelink transforme tes habitudes en quêtes, ton effort en XP et ta régularité en progression visible.">
 <title>Levelink</title>
@@ -6268,6 +6268,7 @@ body[data-ux=v15] .tutorial-finish{min-height:34px;padding:0 13px;border-radius:
 </style>
 <link rel="stylesheet" href="legendary.css?v=17.0">
 <link rel="stylesheet" href="journal.css">
+<link rel="stylesheet" href="atlas.css?v=1">
 </head>
 <body data-design="v10" data-layout="v11" data-motion="v12" data-picker="v13" data-polish="v14" data-ux="v15" data-legendary="v17" class="levelink">
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-symbols" aria-hidden="true"><defs>
@@ -6300,87 +6301,56 @@ body[data-ux=v15] .tutorial-finish{min-height:34px;padding:0 13px;border-radius:
 <div class="orb orb3"></div>
 <canvas id="rank-particles" aria-hidden="true"></canvas>
 
-<!-- ══ LEGENDARY INTRO — original Levelink swords, coordinated motion ══ -->
-<div id="intro" class="intro-legendary atlas" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-lead">
+<!-- The prologue and world picker share the game's illustrations and never write player data. -->
+<div id="prologue" role="dialog" aria-modal="true" aria-labelledby="prologue-name" hidden>
+  <div class="prologue-land" aria-hidden="true"></div>
+  <div class="prologue-vignette" aria-hidden="true"></div>
+  <div class="prologue-caption">
+    <div class="prologue-seal" aria-hidden="true"><span class="atlas-star"></span></div>
+    <strong id="prologue-name">Levelink</strong>
+    <span class="prologue-sub">Journal de quêtes</span>
+  </div>
+  <button type="button" id="prologue-skip">Passer l’intro</button>
+  <div class="prologue-timeline" aria-hidden="true"><span></span></div>
+</div>
+<div id="intro" class="intro-legendary atlas" style="display:none" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-lead">
   <div class="atlas-shell">
     <header class="atlas-mast">
-      <div class="atlas-brand" aria-label="Levelink">
-        <span class="atlas-mark" aria-hidden="true"><span class="intro-v16-swords" aria-hidden="true">
-      <span class="intro-v16-ring ring-a"></span>
-      <span class="intro-v16-ring ring-b"></span>
-      <svg class="intro-v16-sword sword-one" viewBox="0 0 56 212">
-        <defs>
-          <linearGradient id="intro-v16-blade-one" x1="18" y1="0" x2="38" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="var(--sword-one)" stop-opacity=".18"/>
-            <stop offset=".34" stop-color="var(--sword-one)" stop-opacity=".72"/>
-            <stop offset=".5" stop-color="#f6fdff"/>
-            <stop offset=".68" stop-color="var(--sword-one)" stop-opacity=".68"/>
-            <stop offset="1" stop-color="var(--sword-one)" stop-opacity=".12"/>
-          </linearGradient>
-        </defs>
-        <path class="intro-v16-blade" fill="url(#intro-v16-blade-one)" d="M28 1 37 20l-2 105-7 31-7-31-2-105L28 1Z"/>
-        <path class="intro-v16-edge" d="M28 4 34 21l-2 102-4 24-4-24-2-102L28 4Z"/>
-        <path class="intro-v16-ridge" d="M28 7v140"/>
-        <path class="intro-v16-guard" d="m4 149 17-5 7 7 7-7 17 5-7 10-12-3-5 8-5-8-12 3-7-10Z"/>
-        <path class="intro-v16-guard-detail" d="m10 151 12-3 6 7 6-7 12 3M23 163h10"/>
-        <path class="intro-v16-grip" d="M23 160h10v34H23z"/>
-        <path class="intro-v16-wrap" d="m23 166 10 5m-10 3 10 5m-10 3 10 5m-10 3 8 4"/>
-        <path class="intro-v16-pommel" d="m28 191 9 10-9 10-9-10 9-10Z"/>
-      </svg>
-      <svg class="intro-v16-sword sword-two" viewBox="0 0 56 212">
-        <defs>
-          <linearGradient id="intro-v16-blade-two" x1="18" y1="0" x2="38" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="var(--sword-two)" stop-opacity=".18"/>
-            <stop offset=".34" stop-color="var(--sword-two)" stop-opacity=".72"/>
-            <stop offset=".5" stop-color="#fbf9ff"/>
-            <stop offset=".68" stop-color="var(--sword-two)" stop-opacity=".68"/>
-            <stop offset="1" stop-color="var(--sword-two)" stop-opacity=".12"/>
-          </linearGradient>
-        </defs>
-        <path class="intro-v16-blade" fill="url(#intro-v16-blade-two)" d="M28 1 37 20l-2 105-7 31-7-31-2-105L28 1Z"/>
-        <path class="intro-v16-edge" d="M28 4 34 21l-2 102-4 24-4-24-2-102L28 4Z"/>
-        <path class="intro-v16-ridge" d="M28 7v140"/>
-        <path class="intro-v16-guard" d="m4 149 17-5 7 7 7-7 17 5-7 10-12-3-5 8-5-8-12 3-7-10Z"/>
-        <path class="intro-v16-guard-detail" d="m10 151 12-3 6 7 6-7 12 3M23 163h10"/>
-        <path class="intro-v16-grip" d="M23 160h10v34H23z"/>
-        <path class="intro-v16-wrap" d="m23 166 10 5m-10 3 10 5m-10 3 10 5m-10 3 8 4"/>
-        <path class="intro-v16-pommel" d="m28 191 9 10-9 10-9-10 9-10Z"/>
-      </svg>
-      <span class="intro-v16-core"><i></i></span>
-      <span class="intro-v16-impact"></span>
-    </span></span>
-        <span>Levelink</span>
-      </div>
+      <div class="atlas-brand"><img src="assets/levelink.svg" width="40" height="40" alt=""><strong>Levelink</strong></div>
       <span class="device-note"><i data-lucide="hard-drive"></i> Sauvegarde locale</span>
     </header>
-    <div class="atlas-heading">
-      <h1 id="intro-title">Choisis ton <em>univers.</em></h1>
-      <p id="intro-lead">Tes habitudes deviennent des quêtes. Accomplis-les pour gagner de l’XP dans le monde de ton choix.</p>
+    <div class="atlas-stage">
+      <div class="atlas-landscapes" aria-hidden="true">
+        <img class="atlas-land land-sl" src="assets/faille.webp" width="1440" height="960" alt="" fetchpriority="high">
+        <img class="atlas-land land-sao" src="assets/archipel.webp" width="1440" height="960" alt="" decoding="async">
+      </div>
+      <div class="atlas-stage-shade" aria-hidden="true"></div>
+      <div class="atlas-stage-copy">
+        <span class="atlas-kicker"><span class="atlas-star" aria-hidden="true"></span> Journal de quêtes</span>
+        <h1 id="intro-title">Choisis ton<br><em>univers.</em></h1>
+        <p id="intro-lead">Transforme tes habitudes en quêtes. Chaque mission accomplie te rapporte de l’expérience.</p>
+      </div>
+      <div class="atlas-place" aria-hidden="true"><span class="map-pin"></span><span data-place="sl">La Faille nocturne</span><span data-place="sao">L’Archipel d’Aincrad</span></div>
     </div>
-    <div class="atlas-worlds" role="radiogroup" aria-label="Choisir un univers">
-      <button type="button" class="intro-world-option world-poster" data-world="sl" role="radio" aria-checked="false">
-        <img class="world-art" src="assets/solo.webp" width="1200" height="800" alt="" fetchpriority="high">
-        <span class="world-choice" aria-hidden="true"><i data-lucide="check"></i></span>
-        <span class="world-caption">
-          <span class="world-system"><i data-lucide="swords"></i> Rangs E à SSS</span>
-          <strong>Solo Levelink</strong>
-          <span class="world-description">Gravis les rangs d’un chasseur de l’ombre.</span>
-        </span>
-      </button>
-      <button type="button" class="intro-world-option world-poster" data-world="sao" role="radio" aria-checked="false">
-        <img class="world-art" src="assets/aincrad.webp" width="1200" height="800" alt="">
-        <span class="world-choice" aria-hidden="true"><i data-lucide="check"></i></span>
-        <span class="world-caption">
-          <span class="world-system"><i data-lucide="layers"></i> Niveaux 1 à 100</span>
-          <strong>Sword Art Online</strong>
-          <span class="world-description">Progresse jusqu’au niveau 100 dans Aincrad.</span>
-        </span>
-      </button>
+    <div class="atlas-selection">
+      <h2 id="atlas-worlds-label">Les mondes</h2>
+      <div class="atlas-worlds" role="radiogroup" aria-labelledby="atlas-worlds-label">
+        <button type="button" class="intro-world-option world-poster" data-world="sl" role="radio" aria-checked="false">
+          <img class="world-art" src="assets/solo.webp" width="1200" height="800" alt="" decoding="async">
+          <span class="world-caption"><strong>Solo Levelink</strong><span class="world-system">Rangs E à SSS</span></span>
+          <span class="world-choice" aria-hidden="true"><i data-lucide="check"></i></span>
+        </button>
+        <button type="button" class="intro-world-option world-poster" data-world="sao" role="radio" aria-checked="false">
+          <img class="world-art" src="assets/aincrad.webp" width="1200" height="800" alt="" decoding="async">
+          <span class="world-caption"><strong>Sword Art Online</strong><span class="world-system">Niveaux 1 à 100</span></span>
+          <span class="world-choice" aria-hidden="true"><i data-lucide="check"></i></span>
+        </button>
+      </div>
     </div>
     <footer class="atlas-footer">
-      <div class="atlas-note"><i data-lucide="orbit"></i><p>Tu peux changer d’univers à tout moment.<br><span>Ta progression est partagée entre les deux mondes.</span></p></div>
+      <p class="atlas-note"><i data-lucide="orbit"></i><span>Ta progression est partagée entre les deux mondes.</span></p>
       <div class="atlas-actions">
-        <button type="button" id="intro-enter" class="atlas-enter"><span>Entrer dans Solo Levelink</span></button>
+        <button type="button" id="intro-enter" class="atlas-enter"><i data-lucide="play"></i><span>Entrer dans Solo Levelink</span></button>
         <button type="button" id="intro-skip" class="atlas-skip" hidden>Reprendre mes quêtes</button>
       </div>
       <span class="visually-hidden" id="intro-world-status" aria-live="polite"></span>
@@ -6521,25 +6491,7 @@ body[data-ux=v15] .tutorial-finish{min-height:34px;padding:0 13px;border-radius:
   <div id="scroll-area">
     <header class="app-topbar">
       <button type="button" class="app-brand" onclick="goTab('habits')" aria-label="Retour aux quêtes">
-        <span class="app-brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none">
-            <g class="brand-sword sword-one">
-              <path class="brand-blade" d="m36.7 5.1 6.7-1.9-1.9 6.7-16.1 16.2-3.5-3.5L36.7 5.1Z"/>
-              <path class="brand-ridge" d="M39.7 6.7 23.9 24.5"/>
-              <path class="brand-guard" d="m18.8 22.6 6.6 6.6"/>
-              <path class="brand-grip" d="m20.8 27.2-7.1 7.1"/>
-              <circle class="brand-pommel" cx="12.3" cy="35.7" r="2.1"/>
-            </g>
-            <g class="brand-sword sword-two">
-              <path class="brand-blade" d="m4.6 3.2 6.7 1.9 14.8 17.5-3.5 3.5L6.5 9.9 4.6 3.2Z"/>
-              <path class="brand-ridge" d="m7.6 6.7 16.5 17.8"/>
-              <path class="brand-guard" d="m22.6 29.2 6.6-6.6"/>
-              <path class="brand-grip" d="m27.2 27.2 7.1 7.1"/>
-              <circle class="brand-pommel" cx="35.7" cy="35.7" r="2.1"/>
-            </g>
-            <path class="brand-core" d="m24 20.8 3.2 3.2-3.2 3.2-3.2-3.2 3.2-3.2Z"/>
-          </svg>
-        </span>
+        <img class="app-brand-mark" src="assets/levelink.svg" width="38" height="38" alt="">
         <span class="app-brand-copy">
           <strong>Levelink</strong>
         </span>
@@ -6561,17 +6513,19 @@ body[data-ux=v15] .tutorial-finish{min-height:34px;padding:0 13px;border-radius:
     <main class="page active" id="p-habits">
       <div class="journal-wrap">
         <header class="journal-banner">
+          <div class="journal-panorama" aria-hidden="true"></div>
           <div class="journal-banner-copy">
             <time id="journal-date"></time>
-            <h1>Journal de quêtes</h1>
+            <h1>Journal de <em>quêtes.</em></h1>
             <p id="journal-brief"></p>
+            <button type="button" class="journal-primary mission-create-button" onclick="openSheet('habit')"><i data-lucide="plus"></i><span>Nouvelle quête</span></button>
           </div>
         </header>
         <div class="journal-grid">
           <section class="quest-journal" aria-labelledby="journal-list-title">
             <div class="journal-section-head">
               <h2 id="journal-list-title">Mes quêtes</h2>
-              <button type="button" class="journal-primary mission-create-button" onclick="openSheet('habit')"><i data-lucide="plus"></i><span>Nouvelle quête</span></button>
+              <span id="journal-list-count" class="journal-count"></span>
             </div>
             <div id="quest-tools" hidden>
               <label class="journal-search"><i data-lucide="search"></i><span class="visually-hidden">Rechercher une quête</span>
@@ -6585,9 +6539,10 @@ body[data-ux=v15] .tutorial-finish{min-height:34px;padding:0 13px;border-radius:
             </div>
             <div id="habits-list" class="list-stack"></div>
             <div id="empty-habits" class="journal-empty" style="display:none">
-              <span class="empty-mark" aria-hidden="true"><i data-lucide="book-open"></i></span>
-              <h3>Quelle sera ta première quête&nbsp;?</h3>
-              <p>Pars d’un exemple modifiable ou crée ta propre quête.</p>
+              <div class="starter-cover">
+                <div><h3>Ta première quête</h3>
+                <p>Choisis un modèle et adapte sa durée à ta journée.</p></div>
+              </div>
               <div class="starter-list">
                 <button type="button" data-starter="read"><i data-lucide="book-open"></i><span>Lire</span><small>15 min</small></button>
                 <button type="button" data-starter="train"><i data-lucide="dumbbell"></i><span>S’entraîner</span><small>20 min</small></button>
@@ -6640,12 +6595,10 @@ body[data-ux=v15] .tutorial-finish{min-height:34px;padding:0 13px;border-radius:
     <!-- ══ PAGE TÂCHES ══ -->
     <div class="page" id="p-tasks">
       <div class="page-shell">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding:16px 0 0">
-          <h2 style="font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--t1)">Mes tâches</h2>
-          <button type="button" onclick="openSheet('task')" aria-label="Nouvelle tâche" class="btn-icon" style="width:34px;height:34px;border-radius:10px;background:rgba(41,121,255,.1);border-color:rgba(41,121,255,.2);color:var(--A)">
-            <i data-lucide="plus" style="width:16px;height:16px"></i>
-          </button>
-        </div>
+        <header class="chapter-head chapter-tasks">
+          <div><span class="chapter-label"><i data-lucide="list-checks"></i> Organisation</span><h1>Mes <em>tâches.</em></h1></div>
+          <button type="button" onclick="openSheet('task')" class="journal-primary"><i data-lucide="plus"></i><span>Nouvelle tâche</span></button>
+        </header>
         <div id="task-board" class="overview-grid"></div>
         <div id="tasks-list"></div>
         <div id="empty-tasks" class="journal-empty" style="display:none">
@@ -6660,7 +6613,9 @@ body[data-ux=v15] .tutorial-finish{min-height:34px;padding:0 13px;border-radius:
     <!-- ══ PAGE STATS ══ -->
     <div class="page" id="p-stats">
       <div class="page-shell">
-        <h2 style="font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--t1);padding-top:16px;margin-bottom:16px">Statistiques</h2>
+        <header class="chapter-head chapter-stats">
+          <div><span class="chapter-label"><i data-lucide="layers"></i> Activité</span><h1>Mes <em>statistiques.</em></h1></div>
+        </header>
         <div id="stats-hero-card" class="insight-hero"></div>
         <div class="stats-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
           <div class="stat-card"><span class="lbl">Quêtes</span><p id="s-total" style="font-family:'Orbitron',monospace;font-size:30px;font-weight:900;color:var(--A);line-height:1;transition:all .3s">0</p></div>
@@ -6695,7 +6650,9 @@ body[data-ux=v15] .tutorial-finish{min-height:34px;padding:0 13px;border-radius:
     <!-- ══ PAGE PALMARÈS ══ -->
     <div class="page" id="p-badges">
       <div class="page-shell">
-        <h2 style="font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--t1);padding-top:16px;margin-bottom:16px">Palmarès</h2>
+        <header class="chapter-head chapter-badges">
+          <div><span class="chapter-label"><i data-lucide="swords"></i> Distinctions</span><h1>Mon <em>palmarès.</em></h1></div>
+        </header>
         <div id="badges-hero-card" class="insight-hero"></div>
         <div id="badges-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px"></div>
       </div>
@@ -6705,7 +6662,9 @@ body[data-ux=v15] .tutorial-finish{min-height:34px;padding:0 13px;border-radius:
     <!-- ══ PAGE ANALYSE ══ -->
     <div class="page" id="p-analyse">
       <div class="page-shell">
-        <h2 class="analyse-page-title">Rapport de mission</h2>
+        <header class="chapter-head chapter-analyse">
+          <div><span class="chapter-label"><i data-lucide="focus"></i> Sur 90 jours</span><h1>Rapport de <em>mission.</em></h1></div>
+        </header>
 
         <!-- Insight principal — narratif RPG -->
         <div id="analyse-hero" class="insight-hero" style="margin-bottom:16px"></div>
@@ -6759,6 +6718,7 @@ body[data-ux=v15] .tutorial-finish{min-height:34px;padding:0 13px;border-radius:
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
       <span>Analyse</span>
     </button>
+    <button type="button" class="rail-guide" onclick="openTutorial(true)"><i data-lucide="book-open"></i><span>Guide du joueur</span></button>
   </nav>
 
   <!-- FAB -->
@@ -6813,7 +6773,7 @@ body[data-ux=v15] .tutorial-finish{min-height:34px;padding:0 13px;border-radius:
           <button type="button" onclick="setTheme('red')"    data-tbtn="red"    style="padding:10px 0;border-radius:11px;border:2px solid transparent;font-family:'Orbitron',monospace;font-size:7.5px;font-weight:700;cursor:pointer;background:rgba(229,57,53,.1);color:#e53935;transition:all .22s var(--spring);opacity:.5">ROUGE</button>
           <button type="button" onclick="setTheme('purple')" data-tbtn="purple" style="padding:10px 0;border-radius:11px;border:2px solid transparent;font-family:'Orbitron',monospace;font-size:7.5px;font-weight:700;cursor:pointer;background:rgba(124,77,255,.1);color:#7c4dff;transition:all .22s var(--spring);opacity:.5">VIOLET</button>
           <button type="button" onclick="setTheme('green')"  data-tbtn="green"  style="padding:10px 0;border-radius:11px;border:2px solid transparent;font-family:'Orbitron',monospace;font-size:7.5px;font-weight:700;cursor:pointer;background:rgba(0,200,83,.08);color:#00c853;transition:all .22s var(--spring);opacity:.5">VERT</button>
-          <button type="button" onclick="setTheme('orange')" data-tbtn="orange" style="padding:10px 0;border-radius:11px;border:2px solid transparent;font-family:'Orbitron',monospace;font-size:7.5px;font-weight:700;cursor:pointer;background:rgba(255,109,0,.1);color:#ff6d00;transition:all .22s var(--spring);opacity:.5">ORNG</button>
+          <button type="button" onclick="setTheme('orange')" data-tbtn="orange" style="padding:10px 0;border-radius:11px;border:2px solid transparent;font-family:'Orbitron',monospace;font-size:7.5px;font-weight:700;cursor:pointer;background:rgba(255,109,0,.1);color:#ff6d00;transition:all .22s var(--spring);opacity:.5">Orange</button>
         </div>
         <p class="theme-lock-note"><span class="theme-lock-icon">◆</span><span>COULEURS PREMIUM — ABONNEMENT REQUIS</span></p>
       </div>
@@ -6826,17 +6786,17 @@ body[data-ux=v15] .tutorial-finish{min-height:34px;padding:0 13px;border-radius:
         </select>
         <p id="lk-motion-help">Les effets s’adaptent à ton appareil et respectent la réduction des animations de ton système.</p>
       </div>
-      <button type="button" class="lk-replay" onclick="replayLevelinkIntro()">REVOIR L’INTRO CINÉMATIQUE</button>
+      <button type="button" class="lk-replay" onclick="replayLevelinkIntro()">Revoir l’intro cinématique</button>
       <div style="margin-bottom:24px">
         <label class="lbl">Son de fin</label>
         <div style="display:flex;gap:8px">
-          <button type="button" onclick="setSound(true)"  data-sbtn="on"  style="flex:1;padding:11px;border-radius:11px;border:1.5px solid transparent;font-family:'Orbitron',monospace;font-size:9px;font-weight:700;cursor:pointer;background:rgba(41,121,255,.08);color:var(--A);transition:all .22s var(--spring);opacity:.45">SON ON</button>
-          <button type="button" onclick="setSound(false)" data-sbtn="off" style="flex:1;padding:11px;border-radius:11px;border:1.5px solid transparent;font-family:'Orbitron',monospace;font-size:9px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.05);color:var(--t3);transition:all .22s var(--spring);opacity:.45">SON OFF</button>
+          <button type="button" onclick="setSound(true)"  data-sbtn="on"  style="flex:1;padding:11px;border-radius:11px;border:1.5px solid transparent;font-family:'Orbitron',monospace;font-size:9px;font-weight:700;cursor:pointer;background:rgba(41,121,255,.08);color:var(--A);transition:all .22s var(--spring);opacity:.45">Activé</button>
+          <button type="button" onclick="setSound(false)" data-sbtn="off" style="flex:1;padding:11px;border-radius:11px;border:1.5px solid transparent;font-family:'Orbitron',monospace;font-size:9px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.05);color:var(--t3);transition:all .22s var(--spring);opacity:.45">Désactivé</button>
         </div>
       </div>
-      <button type="button" onclick="tryShowU()" style="width:100%;padding:12px 16px;border-radius:var(--r);border:1px solid var(--bdr);background:rgba(41,121,255,.06);color:var(--t1);font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:1.5px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:all .2s;margin-bottom:10px"><span id="cur-u-lbl">SOLO LEVELINK</span><span style="color:var(--t3);font-size:8px">CHANGER →</span></button>
-      <button type="button" onclick="closeSettings();openTutorial(true)" style="width:100%;padding:12px 16px;border-radius:var(--r);border:1px solid rgba(41,182,246,.15);background:linear-gradient(135deg,rgba(41,121,255,.06),rgba(124,77,255,.04));color:var(--AL);font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:1.5px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:all .2s;margin-bottom:10px"><span>REJOUER LE TUTORIEL</span><span style="color:var(--t3);font-size:8px">INTERACTIF →</span></button>
-      <button type="button" onclick="doReset()" style="width:100%;padding:12px;border-radius:var(--r);background:rgba(229,57,53,.07);border:1px solid rgba(229,57,53,.16);color:#e57373;font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .22s;margin-bottom:4px" onmouseover="this.style.background='rgba(229,57,53,.12)'" onmouseout="this.style.background='rgba(229,57,53,.07)'">RÉINITIALISER LES DONNÉES</button>
+      <button type="button" class="settings-action" onclick="tryShowU()"><i data-lucide="orbit"></i><span>Changer d’univers</span><small id="cur-u-lbl">Solo Levelink</small></button>
+      <button type="button" class="settings-action" onclick="closeSettings();openTutorial(true)"><i data-lucide="book-open"></i><span>Rejouer le tutoriel</span></button>
+      <button type="button" class="settings-action danger" onclick="doReset()"><i data-lucide="trash-2"></i><span>Réinitialiser les données</span></button>
     </div>
   </div>
 </div>
@@ -7449,6 +7409,7 @@ function applySettings(){
   const snd=settings.sound!==false;
   document.querySelectorAll('[data-sbtn]').forEach(b=>{
     const on=(b.dataset.sbtn==='on')===snd;
+    b.setAttribute('aria-pressed',String(on));
     b.style.opacity=on?'1':'.45';
     b.style.borderColor=on?'currentColor':'transparent';
   });
@@ -7662,6 +7623,7 @@ function updateHeroSummary(){
   const doneEl=el('hero-done');if(doneEl)doneEl.textContent=doneToday+'/'+(total||0);
   const stEl=el('hero-streak');if(stEl)countAnim(stEl,bestStreak,' j',620);
   const xpEl=el('hero-xp');if(xpEl)countAnim(xpEl,totalXp,' XP',760);
+  el('journal-list-count').textContent=total ? doneToday+' sur '+total+' aujourd’hui' : '';
   const remaining=total-doneToday;
   el('journal-brief').textContent=!total?'Choisis une première habitude à accomplir aujourd’hui.':
     !remaining?'Toutes tes quêtes du jour sont accomplies.':
@@ -7812,7 +7774,8 @@ function renderTaskBoard(){
   const board=document.getElementById('task-board');if(!board)return;
   const completed=subtasks.filter(s=>dates(s).includes(TODAY)).length;
   const pending=Math.max(subtasks.length-completed,0);
-  const ratio=subtasks.length?Math.round(completed/subtasks.length*100):0;
+  if(!subtasks.length){board.innerHTML='';return;}
+  const ratio=Math.round(completed/subtasks.length*100);
   board.innerHTML=`
     <div class="command-card">
       <span class="command-title">Tâches terminées</span>
@@ -7820,9 +7783,9 @@ function renderTaskBoard(){
       <p class="command-copy">${subtasks.length?`${ratio}% des tâches traitées.`:'Aucune tâche créée.'}</p>
     </div>
     <div class="command-card">
-      <span class="command-title">File d'attente</span>
-      <div class="command-metric" style="color:${pending?'var(--AL)':'#4ade80'}">${pending}</div>
-      <p class="command-copy">${pending?`${pending} étape${pending>1?'s':''} en attente.`:'File vide'}</p>
+      <span class="command-title">Tâches à faire</span>
+      <div class="command-metric">${pending}</div>
+      <p class="command-copy">${pending?`${pending} tâche${pending>1?'s':''} restante${pending>1?'s':''}.`:'Tout est fait pour aujourd’hui.'}</p>
     </div>`;
 }
 
@@ -7860,7 +7823,7 @@ function renderHabits(){
     (cursor+=ready.length,renderHabitSection('Terminées',`${done.length} validée${done.length>1?'s':''}`,done,cursor))
   ].join('');
   requestAnimationFrame(()=>{
-    injectNegotiationButtons();renderIcons(list);initDrag();initSwipe();
+    renderIcons(list);initDrag();initSwipe();
     // Libérer will-change après les animations d'entrée
     setTimeout(()=>{
       document.querySelectorAll('.card-in').forEach(el=>{
@@ -7872,106 +7835,47 @@ function renderHabits(){
 }
 
 function habitCard(h,i){
-  const ds=dates(h),done=ds.includes(TODAY),str=streak(ds);
-  const xp=done?h.completion_log?.find(entry=>entry?.date===TODAY)?.xp:xpFinal(h,str);
-  const c=h.color||'#2979ff';
-  const active=activeTimers.has(h.__id);
-  const delay=`animation-delay:${Math.min(i*40,300)}ms`;
-  const effectiveDur=currentDuration(h);
-  const hasTmr=effectiveDur>0;
-  const isLight=(h.light_day||'')===TODAY&&effectiveDur<(parseInt(h.duration_minutes)||5);
-  const origXp=isLight?xpFinal({...h,light_day:''},str):xp;
-
-  const actionBtns=active?`
-    <div class="hcw-actions">
-      <div style="display:flex;align-items:center;gap:6px;padding:0 8px">
-        <div style="width:5px;height:5px;border-radius:50%;background:${c};box-shadow:0 0 8px ${c}" class="pulse-dot"></div>
-        <span style="font-family:'Orbitron',monospace;font-size:7px;font-weight:700;color:${c}88;letter-spacing:1px;white-space:nowrap">LIVE</span>
-      </div>
-    </div>
-    <div class="hcw-pc-actions" style="pointer-events:none;opacity:0!important"></div>`:
-  `
-    <div class="hcw-actions">
-      <button type="button" class="btn-icon warn" aria-label="Modifier la quête" onclick="openSheet('habit','${h.__id}')" style="width:40px;height:40px;border-radius:13px">
-        <i data-lucide="pencil" style="width:15px;height:15px"></i>
-      </button>
-      <button type="button" class="btn-icon danger" aria-label="Supprimer" onclick="askDel('habit','${h.__id}')">
-        <i data-lucide="trash-2" style="width:15px;height:15px"></i>
-      </button>
-    </div>
-    <div class="hcw-pc-actions">
-      <button type="button" class="btn-icon warn" aria-label="Modifier la quête" onclick="openSheet('habit','${h.__id}')" style="width:34px;height:34px;border-radius:10px" title="Modifier">
-        <i data-lucide="pencil" style="width:13px;height:13px"></i>
-      </button>
-      <button type="button" class="btn-icon danger" aria-label="Supprimer" onclick="askDel('habit','${h.__id}')">
-        <i data-lucide="trash-2" style="width:13px;height:13px"></i>
-      </button>
-    </div>`;
-
+  const days=dates(h),done=days.includes(TODAY),series=streak(days);
+  const record=done?h.completion_log?.find(entry=>entry?.date===TODAY):null;
+  const xp=done?record?.xp:xpFinal(h,series);
+  const minutes=currentDuration(h),sets=h.sets||1;
+  const active=activeTimers.has(h.__id),timed=minutes>0;
+  const light=h.light_day===TODAY&&minutes<(parseInt(h.duration_minutes)||5);
+  const color=/^#[0-9a-f]{6}$/i.test(h.color)?h.color:'#9876d4';
+  const id=escapeHTML(h.__id),name=escapeHTML(h.name);
+  const timeLabel=sets>1?`${sets} × ${minutes} min · repos ${h.rest_minutes||1} min`:`${minutes} min`;
+  const detail=done?(record?.source==='rest'?'Jour de repos':'Accomplie'):active?'Chrono en cours':timed?timeLabel:'À valider';
+  let control;
   if(done){
-    return`<div class="hcw card-in" data-id="${h.__id}" data-timer-active="${active?'1':''}" style="${delay}">
-      <div class="card hcard hcard-done" style="border-color:${c}35">
-        <div class="drag-handle"><i data-lucide="grip-vertical" style="width:14px;height:14px"></i></div>
-        <div class="completed" style="width:46px;height:46px;border-radius:14px;background:${c}20;border:1px solid ${c}50;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 16px ${c}30"><svg viewBox="0 0 24 24" fill="none" style="width:20px;height:20px"><polyline points="4,13 9,18 20,7" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div style="flex:1;min-width:0">
-          <p style="font-weight:700;font-size:16px;color:${c};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 0 12px ${c}40">${escapeHTML(h.name)}</p>
-          <div style="display:flex;align-items:center;gap:7px;margin-top:3px">
-            ${str>0?`<span class="streak-fire" style="display:inline-flex;align-items:center"><svg viewBox="0 0 14 16" fill="none" style="width:13px;height:13px;display:inline-block;vertical-align:middle"><path d="M7 1C7 1 10 4 10 7C10 8.5 9 9.5 7.5 9.5C8 8.5 7.5 7 6 6C6 8 4 9.5 4 11.5C4 13.5 5.5 15 7 15C9.5 15 12 13 12 10C12 6 9 3 7 1Z" fill="#ff6b35" opacity=".9"/><path d="M7 8C7 8 8.5 9 8.5 10.5C8.5 11.5 7.8 12 7 12C6.2 12 5.5 11.5 5.5 10.5C5.5 9 7 8 7 8Z" fill="#fbbf24"/></svg></span><span style="font-size:12px;font-weight:700;color:${c}">${str}j</span>`:''}
-            ${Number.isFinite(xp)?`<span class="earned-xp">+${xp} XP</span>`:''}
-            <span style="font-family:'Orbitron',monospace;font-size:8.5px;font-weight:700;color:${c}90;letter-spacing:.5px">Validée</span>
-          </div>
-        </div>
-        <button type="button" onclick="uncomplete('${h.__id}')" class="btn-icon warn" title="Décocher" style="width:32px;height:32px;border-radius:9px;flex-shrink:0">
-          <i data-lucide="rotate-ccw" style="width:13px;height:13px"></i>
-        </button>
-      </div>
-      ${actionBtns}
-    </div>`;
+    control=`<button type="button" class="quest-control completed" data-quest-action="undo" aria-label="Annuler la validation de ${name}" title="Annuler la validation"><i data-lucide="check"></i></button>`;
+  }else if(timed){
+    control=`<button type="button" class="quest-control tmr-btn" data-hid="${id}" aria-label="${active?'Ouvrir':'Lancer'} le chrono de ${name}"><i data-lucide="${active?'clock':'play'}"></i></button>`;
+  }else{
+    control=`<button type="button" class="quest-control tog-btn" data-hid="${id}" aria-label="Valider la quête ${name}">${h.icon?escapeHTML(h.icon):'<i data-lucide="check"></i>'}</button>`;
   }
-
-  if(hasTmr){
-    const sets=h.sets||1,rest=h.rest_minutes||1;
-    const lbl=sets>1?`${sets}×${effectiveDur}min · REST ${rest}min`:`${effectiveDur}min`;
-    return`<div class="hcw card-in" data-id="${h.__id}" data-timer-active="${active?'1':''}" style="${delay}">
-      <div class="card hcard${active?' hcard-active':''}">
-        <div class="drag-handle"><i data-lucide="grip-vertical" style="width:14px;height:14px"></i></div>
-        <button type="button" class="tmr-btn" aria-label="Lancer le chrono de ${escapeHTML(h.name)}" data-hid="${h.__id}" ${active?'disabled':''} style="width:46px;height:46px;border-radius:14px;background:${c}18;border:1px solid ${c}40;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:${active?'not-allowed':'pointer'};transition:all .25s var(--out-expo)">
-          ${active
-            ?`<i data-lucide="clock" style="width:20px;height:20px;color:${c}" class="spin-anim"></i>`
-            :`<i data-lucide="play" style="width:20px;height:20px;color:${c}"></i>`
-          }
-        </button>
-        <div style="flex:1;min-width:0">
-          <p class="hcard-name" style="font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .35s var(--out-expo),text-shadow .35s;${active?`color:${c};text-shadow:0 0 14px ${c}44`:'color:var(--t1)'}">${escapeHTML(h.name)}</p>
-          <div style="display:flex;align-items:center;gap:7px;margin-top:3px">
-            ${str>0?`<span class="streak-fire" style="display:inline-flex;align-items:center"><svg viewBox="0 0 14 16" fill="none" style="width:13px;height:13px;display:inline-block;vertical-align:middle"><path d="M7 1C7 1 10 4 10 7C10 8.5 9 9.5 7.5 9.5C8 8.5 7.5 7 6 6C6 8 4 9.5 4 11.5C4 13.5 5.5 15 7 15C9.5 15 12 13 12 10C12 6 9 3 7 1Z" fill="#ff6b35" opacity=".9"/><path d="M7 8C7 8 8.5 9 8.5 10.5C8.5 11.5 7.8 12 7 12C6.2 12 5.5 11.5 5.5 10.5C5.5 9 7 8 7 8Z" fill="#fbbf24"/></svg></span><span style="font-size:12px;font-weight:700;color:${c}">${str}j</span>`:''}
-            <span style="font-size:11px;font-weight:600;color:#4ade80aa">${isLight?`<s style="opacity:.4">+${origXp}</s> <span style="color:#ffab40">+${xp} XP</span> <span style="font-size:8px;color:#ffab40;opacity:.7">ALLÉGÉE</span>`:`+${xp} XP`}</span>
-          </div>
-          <div class="tmr-label" style="margin-top:4px;min-height:14px">
-            ${active
-              ?`<div style="display:flex;align-items:center;gap:5px"><div class="pulse-dot" style="width:5px;height:5px;border-radius:50%;background:${c};flex-shrink:0;box-shadow:0 0 6px ${c}"></div><span style="font-family:'Orbitron',monospace;font-size:8.5px;font-weight:700;color:${c};letter-spacing:.5px">EN COURS</span></div>`
-              :`<span style="font-family:'Orbitron',monospace;font-size:9px;font-weight:700;color:${c}60">${lbl}</span>`
-            }
-          </div>
-        </div>
-      </div>
-      ${actionBtns}
-    </div>`;
-  }
-
-  return`<div class="hcw card-in" data-id="${h.__id}" data-timer-active="${active?'1':''}" style="${delay}">
-    <div class="card hcard">
-      <div class="drag-handle"><i data-lucide="grip-vertical" style="width:14px;height:14px"></i></div>
-      <button type="button" class="tog-btn" aria-label="Valider la quête ${escapeHTML(h.name)}" data-hid="${h.__id}" style="width:46px;height:46px;border-radius:14px;background:${c}16;border:1px solid ${c}35;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;cursor:pointer;transition:all .25s var(--bounce)">${h.icon||'<svg viewBox="0 0 24 24" fill="none" style="width:22px;height:22px"><polygon points="12,2 20,7 20,17 12,22 4,17 4,7" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity=".15"/></svg>'}</button>
-      <div style="flex:1;min-width:0">
-        <p style="font-weight:700;font-size:16px;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHTML(h.name)}</p>
-        <div style="display:flex;align-items:center;gap:7px;margin-top:3px">
-          ${str>0?`<span class="streak-fire" style="display:inline-flex;align-items:center"><svg viewBox="0 0 14 16" fill="none" style="width:13px;height:13px;display:inline-block;vertical-align:middle"><path d="M7 1C7 1 10 4 10 7C10 8.5 9 9.5 7.5 9.5C8 8.5 7.5 7 6 6C6 8 4 9.5 4 11.5C4 13.5 5.5 15 7 15C9.5 15 12 13 12 10C12 6 9 3 7 1Z" fill="#ff6b35" opacity=".9"/><path d="M7 8C7 8 8.5 9 8.5 10.5C8.5 11.5 7.8 12 7 12C6.2 12 5.5 11.5 5.5 10.5C5.5 9 7 8 7 8Z" fill="#fbbf24"/></svg></span><span style="font-size:12px;font-weight:700;color:${c}">${str}j</span>`:`<span style="font-size:11px;color:var(--t3)">Commence aujourd'hui</span>`}
-          <span style="font-size:11px;font-weight:600;color:#4ade80aa">${isLight?`<s style="opacity:.4">+${origXp}</s> <span style="color:#ffab40">+${xp} XP</span> <span style="font-size:8px;color:#ffab40;opacity:.7">ALLÉGÉE</span>`:`+${xp} XP`}</span>
+  const tools=active?'':`<details class="quest-options" name="quest-options">
+    <summary aria-label="Options de la quête ${name}" title="Options de la quête"><span class="options-dots" aria-hidden="true"></span></summary>
+    <div class="quest-tools-row">
+      <button type="button" data-quest-action="edit"><i data-lucide="pencil"></i>Modifier</button>
+      ${done?'':'<button type="button" class="neg-btn" data-quest-action="adapt"><i data-lucide="clock"></i>Adapter</button>'}
+      <button type="button" data-quest-action="delete"><i data-lucide="trash-2"></i>Supprimer</button>
+    </div>
+  </details>`;
+  return `<div class="hcw card-in atlas-quest" data-id="${id}" data-timer-active="${active?'1':'0'}" style="--quest-color:${color};animation-delay:${Math.min(i*40,300)}ms">
+    <div class="card hcard${done?' hcard-done':active?' hcard-active':''}">
+      <span class="drag-handle" aria-hidden="true"><i data-lucide="grip-vertical"></i></span>
+      ${control}
+      <div class="quest-copy">
+        <p class="hcard-name">${name}</p>
+        <div class="quest-meta">
+          <span>${detail}</span>
+          ${Number.isFinite(xp)?`<span class="quest-award">${light&&!done?`<s>+${xpFinal({...h,light_day:''},series)}</s> `:''}+${xp} XP</span>`:''}
+          ${light&&!done?'<span>Allégée</span>':''}
+          ${series>0?`<span>Série de ${series} j</span>`:''}
         </div>
       </div>
     </div>
-    ${actionBtns}
+    ${tools}
   </div>`;
 }
 
@@ -8241,7 +8145,8 @@ function startTimer(habitId){
 }
 
 function buildTimerModal(h,habitId,initState){
-  const c=initState.c||h.color;
+  const color=initState.c||h.color;
+  const c=/^#[0-9a-f]{6}$/i.test(color)?color:'#9876d4';
   let{tLeft,isRest,cur,totalSets,setS,restS,paused}=initState;
   const isD=window.innerWidth>=900;
   const bw=isD?360:Math.min(310,window.innerWidth-20);
@@ -8256,114 +8161,26 @@ function buildTimerModal(h,habitId,initState){
   const CIRC = +(2*Math.PI*R).toFixed(1);
 
   const modal=document.createElement('div');
-  modal.style.cssText='position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(1,3,12,.97);backdrop-filter:blur(20px);animation:fadeIn .12s ease-out';
-
+  modal.className='quest-timer-overlay';
   modal.innerHTML=`
-  <div id="tm-card" role="dialog" aria-modal="true" aria-label="Chrono de quête" style="
-    width:${bw}px;
-    background:rgba(5,10,26,.99);
-    border:1px solid ${c}20;
-    border-radius:${isD?26:20}px;
-    box-shadow:0 28px 70px rgba(0,0,0,.9), 0 0 40px ${c}22;
-    animation:timerIn .42s cubic-bezier(.19,1,.22,1) both, timerBreath 3.2s ease-in-out infinite 1s;
-    position:relative">
-
-    <!-- Ligne top -->
-    <div style="position:absolute;top:0;left:0;right:0;height:1px;border-radius:${isD?26:20}px ${isD?26:20}px 0 0;background:linear-gradient(90deg,transparent,${c}88,transparent);animation:shimmer 2.4s ease-in-out infinite"></div>
-
-    <!-- Header -->
-    <div style="padding:${isD?16:13}px ${isD?20:15}px ${isD?6:5}px;display:flex;align-items:center;gap:9px">
-      <div style="width:34px;height:34px;border-radius:10px;background:${c}14;border:1px solid ${c}22;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">${h.icon||''}</div>
-      <div style="flex:1;min-width:0">
-        <div id="tm-lbl" style="font-family:'Orbitron',monospace;font-size:6px;font-weight:700;letter-spacing:2.5px;color:${c}44;text-transform:uppercase;margin-bottom:2px">SÉRIE ${cur}/${totalSets}</div>
-        <div style="font-size:${isD?14:12}px;font-weight:700;color:rgba(255,255,255,.8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHTML(h.name)}</div>
+    <div id="tm-card" role="dialog" aria-modal="true" aria-label="Chrono de quête" style="--timer-width:${bw}px;--dial-size:${VB}px">
+      <div class="timer-heading">
+        <div class="timer-heading-copy"><span id="tm-lbl"></span><strong>${escapeHTML(h.name)}</strong></div>
+        <button type="button" id="tm-min" aria-label="Réduire le chrono" title="Réduire le chrono"><i data-lucide="minus"></i></button>
       </div>
-      <button type="button" id="tm-min" style="width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0" title="Réduire">
-        <i data-lucide="minus" style="width:10px;height:10px;color:rgba(255,255,255,.3)"></i>
-      </button>
-    </div>
-
-    <!-- Barres série -->
-    <div style="padding:0 ${isD?20:15}px ${isD?2:2}px">
-      <div style="display:flex;gap:3px;height:2px">
-        ${Array.from({length:totalSets},(_,i)=>`<div id="tb${i}" style="flex:1;border-radius:99px;background:${i===0?c:'rgba(255,255,255,.06)'};transition:background .3s,box-shadow .3s"></div>`).join('')}
+      <div class="timer-sets" aria-hidden="true">${Array.from({length:totalSets},(_,i)=>`<span id="tb${i}"></span>`).join('')}</div>
+      <div class="timer-dial">
+        <svg viewBox="0 0 ${VB} ${VB}" aria-hidden="true">
+          <circle cx="${CC}" cy="${CC}" r="${R}" stroke="var(--line)" stroke-width="${SW}"/>
+          <circle id="tm-arc" cx="${CC}" cy="${CC}" r="${R}" stroke-width="${SW}" stroke-linecap="round" stroke-dasharray="${CIRC}"/>
+        </svg>
+        <div class="timer-reading"><div id="tm-disp">${fmtTime(tLeft)}</div><div id="tm-unit"></div></div>
       </div>
-    </div>
-
-    <!-- Ring zone -->
-    <div style="display:flex;align-items:center;justify-content:center;padding:${isD?16:11}px 0 ${isD?14:10}px;position:relative">
-
-      <!-- SVG ring — viewBox inclut les marges, rien ne dépasse -->
-      <svg viewBox="0 0 ${VB} ${VB}" style="width:${VB}px;height:${VB}px;max-width:calc(${bw}px - ${isD?40:30}px);transform:rotate(-90deg)">
-        <!-- Track fond -->
-        <circle cx="${CC}" cy="${CC}" r="${R}" fill="none" stroke="${c}0e" stroke-width="${SW+4}"/>
-        <circle cx="${CC}" cy="${CC}" r="${R}" fill="none" stroke="${c}1a" stroke-width="${SW}"/>
-        <!-- Arc de progression -->
-        <circle id="tm-arc" cx="${CC}" cy="${CC}" r="${R}" fill="none"
-          stroke="${c}" stroke-width="${SW}" stroke-linecap="round"
-          stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}"
-          style="transition:stroke-dashoffset 1s linear,stroke .3s,opacity .3s;filter:drop-shadow(0 0 6px ${c})"/>
-      </svg>
-
-      <!-- Texte superposé (position absolute centré sur le SVG) -->
-      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;pointer-events:none">
-        <div id="tm-pause-icon" style="opacity:0;transition:opacity .22s;position:absolute;top:50%;left:50%;transform:translate(-50%,-62%)">
-          <svg viewBox="0 0 32 32" fill="none" style="width:${isD?30:24}px;height:${isD?30:24}px">
-            <rect x="5" y="4" width="8" height="24" rx="3.5" fill="rgba(255,255,255,.45)"/>
-            <rect x="19" y="4" width="8" height="24" rx="3.5" fill="rgba(255,255,255,.45)"/>
-          </svg>
-        </div>
-        <div id="tm-disp" style="
-          font-family:'Orbitron',monospace;
-          font-size:${isD?60:40}px;
-          font-weight:900;
-          letter-spacing:-1px;
-          line-height:1;
-          color:${c};
-          text-shadow:0 0 24px ${c}55;
-          transition:color .3s,text-shadow .3s,opacity .3s">
-          ${fmtTime(tLeft)}
-        </div>
-        <div id="tm-unit" style="
-          font-family:'Orbitron',monospace;
-          font-size:${isD?6.5:5.5}px;
-          font-weight:700;
-          letter-spacing:${isD?3:2.5}px;
-          color:${c}35;
-          text-transform:uppercase;
-          margin-top:${isD?5:4}px;
-          transition:color .3s">
-          ${isRest?'REPOS':'SÉRIE'} ${cur}/${totalSets}
-        </div>
+      <div class="timer-buttons">
+        <button type="button" id="tm-pause"><span aria-hidden="true" id="tm-pi"></span><span id="tm-pl">Mettre en pause</span></button>
+        <button type="button" id="tm-stop" aria-label="Arrêter le chrono" title="Arrêter le chrono"><i data-lucide="square"></i></button>
       </div>
-
-    </div>
-
-    <!-- Boutons -->
-    <div style="padding:0 ${isD?20:15}px ${isD?18:14}px;display:flex;gap:8px">
-      <button type="button" id="tm-pause" style="
-        flex:1;padding:${isD?13:11}px;
-        border-radius:${isD?13:11}px;
-        background:${c};border:none;color:#fff;
-        font-family:'Orbitron',monospace;font-size:${isD?8.5:7.5}px;font-weight:700;letter-spacing:2px;
-        cursor:pointer;
-        display:flex;align-items:center;justify-content:center;gap:7px;
-        transition:background .2s,box-shadow .2s,transform .12s;
-        box-shadow:0 5px 16px ${c}35">
-        <span id="tm-pi" style="display:flex;align-items:center;width:13px;height:13px"></span>
-        <span id="tm-pl">PAUSE</span>
-      </button>
-      <button type="button" id="tm-stop" aria-label="Arrêter le chrono" style="
-        width:${isD?46:40}px;
-        border-radius:${isD?13:11}px;
-        background:rgba(255,255,255,.04);
-        border:1px solid rgba(255,255,255,.07);
-        display:flex;align-items:center;justify-content:center;
-        cursor:pointer;flex-shrink:0">
-        <i data-lucide="square" style="width:13px;height:13px;color:rgba(255,255,255,.28)"></i>
-      </button>
-    </div>
-  </div>`;
+    </div>`;
 
   document.body.appendChild(modal);
   requestAnimationFrame(()=>renderIcons());
@@ -8375,7 +8192,6 @@ function buildTimerModal(h,habitId,initState){
   const tPI       = modal.querySelector('#tm-pi');
   const tPL       = modal.querySelector('#tm-pl');
   const tPauseBtn = modal.querySelector('#tm-pause');
-  const pauseIcon = modal.querySelector('#tm-pause-icon');
   tPauseBtn.focus({preventScroll:true});
   modal.addEventListener('keydown',event=>{
     const minimize=modal.querySelector('#tm-min'),stop=modal.querySelector('#tm-stop');
@@ -8395,33 +8211,13 @@ function buildTimerModal(h,habitId,initState){
     const total=getTotal();
     const t=total>0?Math.max(0,Math.min(1,tLeft/total)):0;
 
-    // Arc SVG
     arc.style.strokeDashoffset=(CIRC*(1-t)).toFixed(1);
-    arc.setAttribute('stroke',cc);
-    arc.style.filter=`drop-shadow(0 0 6px ${cc})`;
-    arc.style.opacity=paused?'0.28':'1';
-
-    // Temps
+    arc.style.setProperty('--timer-phase',cc);
     tDisp.textContent=fmtTime(tLeft);
-    tDisp.style.color=paused?'rgba(255,255,255,.3)':cc;
-    tDisp.style.textShadow=paused?'none':`0 0 24px ${cc}55`;
-    tDisp.style.opacity=paused?'0.5':'1';
-
-    // Icône pause
-    pauseIcon.style.opacity=paused?'1':'0';
-
-    // Labels
-    tUnit.textContent=(isRest?'REPOS':'SÉRIE')+` ${cur}/${totalSets}`;
-    tUnit.style.color=paused?'rgba(255,255,255,.12)':`${cc}35`;
-    if(tLbl){tLbl.textContent=`${isRest?'REST':'SÉRIE'} ${cur}/${totalSets}`;tLbl.style.color=paused?'rgba(255,255,255,.1)':`${cc}44`;}
-
-    // Bouton pause
+    tUnit.textContent=paused?(isRest?'Repos en pause':'En pause'):(isRest?'Repos':'Temps restant');
+    tLbl.textContent='Série '+cur+' / '+totalSets;
     tPI.innerHTML=paused?SVG_PLAY:SVG_PAUSE;
-    tPL.textContent=paused?'REPRENDRE':'PAUSE';
-    tPauseBtn.style.background=paused?'rgba(255,255,255,.06)':cc;
-    tPauseBtn.style.boxShadow=paused?'none':`0 5px 16px ${cc}35`;
-    tPauseBtn.style.color=paused?'rgba(255,255,255,.4)':'#fff';
-    tPauseBtn.style.border=paused?'1px solid rgba(255,255,255,.1)':'1px solid transparent';
+    tPL.textContent=paused?'Reprendre':'Mettre en pause';
 
     // Barres série
     for(let i=0;i<totalSets;i++){
@@ -8694,19 +8490,20 @@ function initSwipe(){
   _swipeController=new AbortController();
   const sig={signal:_swipeController.signal};
   const listEl=document.getElementById('habits-list');if(!listEl)return;
-  let ts=0,tx=0,target=null;
-  listEl.addEventListener('touchstart',e=>{target=e.target.closest('.hcw');ts=e.touches[0].clientX;tx=0;},{passive:true,...sig});
-  listEl.addEventListener('touchmove',e=>{if(!target)return;tx=e.touches[0].clientX-ts;},{passive:true,...sig});
-  listEl.addEventListener('touchend',()=>{
-    if(!target)return;
-    const hid=target.dataset.id;
-    const isActive=hid&&activeTimers.has(hid);
-    if(!isActive){
-      if(tx<-52){document.querySelectorAll('.hcw.open').forEach(w=>{if(w!==target)w.classList.remove('open');});target.classList.add('open');}
-      else if(tx>30){target.classList.remove('open');}
-    }
-    target=null;
+  let start=null;
+  listEl.addEventListener('touchstart',event=>{
+    const options=event.target.closest('.hcw')?.querySelector('.quest-options');
+    const finger=event.touches[0];
+    start=options?{options,x:finger.clientX,y:finger.clientY}:null;
   },{passive:true,...sig});
+  listEl.addEventListener('touchend',event=>{
+    if(!start)return;
+    const finger=event.changedTouches[0];
+    const dx=finger.clientX-start.x,dy=finger.clientY-start.y;
+    if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.4)start.options.open=dx<0;
+    start=null;
+  },{passive:true,...sig});
+  listEl.addEventListener('touchcancel',()=>{start=null;},{passive:true,...sig});
 }
 
 // ══════════════════════════════════════════════
@@ -8934,9 +8731,18 @@ function allDayConfetti(){
 // ══════════════════════════════════════════════
 document.getElementById('habits-list').addEventListener('click',e=>{
   const tmr=e.target.closest('.tmr-btn');
-  if(tmr&&!tmr.disabled){startTimer(tmr.dataset.hid);return;}
+  if(tmr){(activeTimers.has(tmr.dataset.hid)?restoreTimer:startTimer)(tmr.dataset.hid);return;}
   const tog=e.target.closest('.tog-btn');
   if(tog){toggleHabit(tog.dataset.hid);return;}
+  const action=e.target.closest('[data-quest-action]');
+  if(!action)return;
+  const id=action.closest('.hcw').dataset.id;
+  switch(action.dataset.questAction){
+    case 'edit': openSheet('habit',id); break;
+    case 'adapt': openNegotiation(id); break;
+    case 'delete': askDel('habit',id); break;
+    case 'undo': uncomplete(id); break;
+  }
 });
 document.getElementById('tasks-list').addEventListener('click',e=>{
   const tog=e.target.closest('.task-tog');
@@ -9574,7 +9380,38 @@ function legacyCosmicIntro(){
   const enterLabel=enterButton.querySelector('span');
   const skipButton=document.getElementById('intro-skip');
   const status=document.getElementById('intro-world-status');
+  const prologue=document.getElementById('prologue');
+  const prologueSkip=document.getElementById('prologue-skip');
+  const prologueKey='lk_atlas_prologue_v1';
+  let afterPrologue=null,prologueTimer=0;
   const reduced=()=>window.LKMotion?.quality()==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function finishPrologue(){
+    if(!afterPrologue)return;
+    const next=afterPrologue;
+    afterPrologue=null;
+    clearTimeout(prologueTimer);
+    prologue.hidden=true;
+    next(true);
+  }
+  function playPrologue(next,replay=false){
+    if(reduced()||(!replay&&stored(localStorage,prologueKey))){next();return;}
+    afterPrologue=next;
+    try{localStorage.setItem(prologueKey,'1');}catch{/* playback still works for this visit */}
+    app.inert=true;
+    intro.style.display='none';
+    prologue.dataset.world=getU()==='sao'?'sao':'sl';
+    prologue.hidden=false;
+    prologueSkip.focus({preventScroll:true});
+    prologueTimer=setTimeout(finishPrologue,window.LKMotion?.quality()==='lite'?750:2300);
+  }
+  prologueSkip.addEventListener('click',finishPrologue);
+  prologue.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();finishPrologue();}
+    if(event.key==='Tab'){event.preventDefault();prologueSkip.focus();}
+  });
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',event=>{
+    if(event.matches)finishPrologue();
+  });
   function worldName(u){return u==='sao'?'Sword Art Online':'Solo Levelink';}
   function selectWorld(u,focus=false){
     if(entering)return;
@@ -9596,6 +9433,7 @@ function legacyCosmicIntro(){
     timers.forEach(clearTimeout);timers.length=0;
     app.inert=false;
     app.style.visibility='visible';app.style.opacity='1';
+    intro.inert=true;
     intro.setAttribute('aria-hidden','true');
     const hide=()=>{intro.style.display='none';};
     if(immediate||reduced())hide();
@@ -9628,16 +9466,16 @@ function legacyCosmicIntro(){
     worldButtons.forEach(button=>button.disabled=false);
     skipButton.hidden=!hadUniverse;
     app.inert=true;
+    intro.inert=false;intro.scrollTop=0;
     intro.style.display='grid';intro.setAttribute('aria-hidden','false');
     intro.classList.remove('is-exiting','is-ready','is-live');
     selectWorld(selectedU);
     // The intro stays usable immediately; the choreography never gates a click.
     requestAnimationFrame(()=>{
-      if(finished)return;
+      if(finished||entering)return;
       intro.classList.add('is-live');
       worldButtons.find(button=>button.dataset.world===selectedU)?.focus({preventScroll:true});
     });
-    timers.push(setTimeout(()=>{if(!finished)window.LKMotion?.introImpact();},880));
   }
   intro.addEventListener('keydown',event=>{
     if(finished||entering)return;
@@ -9658,10 +9496,14 @@ function legacyCosmicIntro(){
   skipButton.addEventListener('click',()=>{if(!entering)revealApp(false);});
   window.replayLevelinkIntro=()=>{
     if(activeTimers.size){toast('Termine ou arrête ton chrono avant de revoir l’intro.');return;}
-    closeSettings();closeTutorial(false);launch();
+    closeSettings();closeTutorial(false);
+    playPrologue(launch,true);
   };
-  if(hadUniverse)revealApp(true);
-  else launch();
+  playPrologue(watched=>{
+    if(!hadUniverse){launch();return;}
+    revealApp(true);
+    if(watched)document.querySelector('.tab-btn.active')?.focus({preventScroll:true});
+  });
 })();
 
 // ══════════════════════════════════════════════
@@ -9675,7 +9517,7 @@ function applyUniverse(u, skipRender){
   var scan=document.querySelector('.sao-scan-line');
   if(scan)scan.style.display=u==='sao'?'block':'none';
   var lbl=document.getElementById('cur-u-lbl');
-  if(lbl)lbl.textContent=u==='sao'?'SWORD ART ONLINE':'SOLO LEVELINK';
+  if(lbl)lbl.textContent=u==='sao'?'Sword Art Online':'Solo Levelink';
   var appUniverseLabel=document.getElementById('app-universe-label');
   if(appUniverseLabel)appUniverseLabel.textContent=u==='sao'?'Sword Art Online':'Solo Levelink';
   var brandMark=document.querySelector('.app-brand-mark');
@@ -10565,37 +10407,6 @@ function renderAnalyse(){
 const _origActionBtnsStr='askDel(\'habit\'';
 
 // Override de la génération des cards : on injecte via patch post-render
-function injectNegotiationButtons(){
-  document.querySelectorAll('.hcw').forEach(wrap=>{
-    const id=wrap.dataset.id;if(!id)return;
-    const h=habits.find(x=>x.__id===id);if(!h)return;
-    // Skip si déjà fait ou si quête déjà complétée aujourd'hui
-    if(activeTimers.has(id)||wrap.querySelector('.neg-btn')||dates(h).includes(TODAY))return;
-    // Trouver le container des actions
-    const actions=wrap.querySelector('.hcw-actions');
-    if(actions&&!actions.querySelector('.neg-btn')){
-      const btn=document.createElement('button');
-      btn.className='neg-btn btn-icon';
-      btn.title='Je ne peux pas aujourd\'hui';
-      btn.style.cssText='width:36px;height:36px;border-radius:11px;background:rgba(255,109,0,.08);border:1px solid rgba(255,109,0,.2);color:#ff6d00;flex-shrink:0';
-      btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
-      btn.addEventListener('click',e=>{e.stopPropagation();openNegotiation(id);});
-      actions.appendChild(btn);
-    }
-    // PC actions
-    const pcActions=wrap.querySelector('.hcw-pc-actions');
-    if(pcActions&&!pcActions.querySelector('.neg-btn')){
-      const btn=document.createElement('button');
-      btn.className='neg-btn btn-icon';
-      btn.title='Je ne peux pas aujourd\'hui';
-      btn.style.cssText='width:30px;height:30px;border-radius:9px;background:rgba(255,109,0,.07);border:1px solid rgba(255,109,0,.18);color:#ff6d00';
-      btn.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
-      btn.addEventListener('click',e=>{e.stopPropagation();openNegotiation(id);});
-      pcActions.insertBefore(btn,pcActions.firstChild);
-    }
-  });
-}
-
 // Modal de négociation
 function openNegotiation(habitId){
   const h=habits.find(x=>x.__id===habitId);if(!h)return;

@@ -48,9 +48,9 @@ function storage(values = {}) {
   const map = new Map(Object.entries(values));
   return { getItem:key => map.get(key) ?? null, setItem:(key, value) => map.set(key, String(value)), removeItem:key => map.delete(key) };
 }
-function introFixture({ first = false, seen = false, reduced = false } = {}) {
+function introFixture({ first = false, seen = false, reduced = false, prologueSeen = true, savedWorld = 'sl' } = {}) {
   const time = clock();
-  const nodes = Object.fromEntries(['intro', 'app', 'intro-enter', 'intro-skip', 'intro-world-status'].map(id => [id, element()]));
+  const nodes = Object.fromEntries(['intro', 'app', 'intro-enter', 'intro-skip', 'intro-world-status', 'prologue', 'prologue-skip'].map(id => [id, element()]));
   const sl = element(), sao = element(), label = element(), nav = element(), page = element();
   sl.dataset.world = 'sl'; sao.dataset.world = 'sao';
   const radios = [sl, sao];
@@ -60,7 +60,9 @@ function introFixture({ first = false, seen = false, reduced = false } = {}) {
   nodes['intro-enter'].querySelector = () => label;
   nodes.intro.querySelectorAll = selector => selector === '.intro-world-option' ? radios : [...radios, nodes['intro-enter'], nodes['intro-skip']].filter(n => !n.disabled && !n.hidden);
   const calls = { apply:0, tutorial:0, impact:0, reveals:0, toast:0 };
-  const localStorage = storage(first ? {} : { lk_u:'sl' });
+  nodes.prologue.hidden = true;
+  const localStorage = storage(first ? {} : { lk_u:savedWorld, hr2_data:'[{"total_xp":75}]' });
+  if (prologueSeen) localStorage.setItem('lk_atlas_prologue_v1','1');
   const sessionStorage = storage(seen ? { hr_intro_v17:'1' } : { hr_intro_v16:'1' });
   const context = vm.createContext({
     document, localStorage, sessionStorage, UK:'lk_u', activeTimers:new Map(),
@@ -112,7 +114,7 @@ test('immediate repeated entry commits a selected universe only once', () => {
 test('replay is reusable without stacking handlers or changing saved progression', () => {
   const f = introFixture({ seen:true });
   for (let i = 0; i < 3; i++) {
-    f.context.replayLevelinkIntro(); f.time.run(20);
+    f.context.replayLevelinkIntro(); f.nodes['prologue-skip'].emit('click'); f.time.run(20);
     f.nodes['intro-skip'].emit('click'); f.time.run(600);
     assert.equal(f.nodes.app.inert, false);
   }
@@ -126,7 +128,7 @@ test('replay is blocked while a quest timer is running', () => {
   assert.equal(f.context.activeTimers.size, 1);
 });
 test('radio arrows stay scoped, tab wraps, and Escape resumes the current universe', () => {
-  const f = introFixture(); f.context.replayLevelinkIntro(); f.time.run(20);
+  const f = introFixture(); f.context.replayLevelinkIntro(); f.nodes['prologue-skip'].emit('click'); f.time.run(20);
   f.key('ArrowRight');
   assert.equal(f.radios[1].getAttribute('aria-checked'), 'true');
   assert.equal(f.radios[0].tabIndex, -1);
@@ -156,6 +158,41 @@ function progressFixture(animated = true) {
   vm.runInContext(slice('function applyXpGain(', 'function advanceFloorTitle('), context);
   return { context, time, fill, calls };
 }
+test('the opening can be skipped immediately with Escape or its button', () => {
+  for (const method of ['keyboard','button']) {
+    const f=introFixture({ first:true, prologueSeen:false });
+    assert.equal(f.nodes.prologue.hidden,false);
+    assert.equal(f.document.activeElement,f.nodes['prologue-skip']);
+    if(method==='keyboard')f.nodes.prologue.emit('keydown',{key:'Escape',preventDefault(){}});
+    else f.nodes['prologue-skip'].emit('click');
+    f.time.run(16);
+    assert.equal(f.nodes.prologue.hidden,true);
+    assert.equal(f.document.activeElement,f.radios[0]);
+    f.radios[1].emit('click');f.nodes['intro-enter'].emit('click');f.time.run(3000);
+    assert.equal(f.calls.apply,1);
+    assert.equal(f.localStorage.getItem('lk_u'),'sao');
+  }
+});
+
+test('returning players see their saved world once and resume with their XP', () => {
+  const f=introFixture({ savedWorld:'sao', prologueSeen:false });
+  assert.equal(f.nodes.prologue.dataset.world,'sao');
+  assert.equal(f.nodes.app.inert,true);
+  assert.equal(f.localStorage.getItem('lk_atlas_prologue_v1'),'1');
+  f.time.run(2400);
+  assert.equal(f.nodes.prologue.hidden,true);
+  assert.equal(f.nodes.intro.style.display,'none');
+  assert.equal(f.nodes.app.inert,false);
+  assert.equal(f.localStorage.getItem('hr2_data'),'[{"total_xp":75}]');
+  assert.equal(f.calls.apply,0);
+});
+
+test('system reduced motion bypasses the opening before the first world choice', () => {
+  const f=introFixture({first:true,prologueSeen:false,reduced:true});
+  assert.equal(f.nodes.prologue.hidden,true);
+  assert.equal(f.nodes.intro.style.display,'grid');
+});
+
 test('rapid XP gains finish at the latest total, including several rank crossings', () => {
   const f = progressFixture();
   f.context.applyXpGain(20); f.context.applyXpGain(130); f.context.applyXpGain(10); f.time.run(400);
@@ -303,11 +340,11 @@ test('a timer restores the remaining deadline and relinquishes its minimized vie
 });
 
 test('both world illustrations, icon symbols and local font files ship with the application', () => {
-  const css = fs.readFileSync(path.join(root,'journal.css'),'utf8');
+  const css = ['journal.css','atlas.css'].map(file=>fs.readFileSync(path.join(root,file),'utf8')).join('\n');
   assert(!/<(?:link|script)[^>]+(?:src|href)="https?:/i.test(html));
   const assets = new Set([...html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g)].map(m=>m[1]));
   for(const m of css.matchAll(/url\("(assets\/[^"]+)"\)/g))assets.add(m[1]);
-  assert(assets.has('assets/solo.webp') && assets.has('assets/aincrad.webp'));
+  for(const file of ['solo','aincrad','faille','archipel','carnet'])assert(assets.has('assets/'+file+'.webp'));
   for (const asset of assets) assert(fs.statSync(path.join(root,asset)).size>0,asset);
   for (const [,name] of html.matchAll(/data-lucide="([a-z0-9-]+)"/g)) {
     assert(html.includes(`<symbol id="lk-icon-${name}"`),name);

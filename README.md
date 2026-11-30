@@ -12,16 +12,18 @@ Levelink est un prototype d’application web qui transforme la progression pers
 - Deux univers visuels : Solo Levelink (inspiré de Solo Leveling) et Sword Art Online
 - Interface responsive avec animations adaptatives
 - Directeur de mission adaptatif : recommande la meilleure prochaine action selon les séries, la régularité, la durée et l'heure
-- Deux cartes illustrées pour choisir son univers et un accès direct au journal lors des visites suivantes
+- Prologue illustré de 2,3 secondes, que l’on peut passer ou revoir dans les paramètres
 - Journal de quêtes avec recherche insensible aux accents, filtres et modèles personnalisables
 - Progression du joueur, calendrier hebdomadaire et guide interactif à la demande
 - Animations adaptatives, mode léger et prise en compte de la réduction des animations du système
 
 ## Interface
 
-Le journal place les quêtes et le bouton de création en tête sur mobile. Sur ordinateur, la fiche du joueur et sa semaine occupent la colonne de droite. Les illustrations accompagnent le choix d’univers et le journal. Les polices, icônes et illustrations sont fournies avec l’application.
+À la première ouverture de cette version, le prologue présente le monde sélectionné. Le bouton « Passer l’intro » et la touche Échap le ferment immédiatement. La préférence de réduction des animations donne accès directement au journal ou au choix initial. Ensuite, le journal s’ouvre dans le dernier univers choisi.
 
-Pour distribuer le projet, conservez `index.html`, `journal.css`, `legendary.css`, `legendary-motion.js` et le dossier `assets/` ensemble. Le guide et le choix initial des mondes peuvent être rejoués depuis les paramètres.
+Le journal rassemble les modèles de quêtes, le chronomètre et la progression du joueur. Le bouton d’options d’une quête permet de la modifier, de l’adapter ou de la supprimer. Sur téléphone, un balayage vers la gauche ouvre aussi ces actions.
+
+Pour distribuer le projet, conservez `index.html`, `atlas.css`, `journal.css`, `legendary.css`, `legendary-motion.js` et le dossier `assets/` ensemble.
 
 ## Vérification
 

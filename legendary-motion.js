@@ -201,7 +201,7 @@
     if (!root || !canAnimate()) return;
     root.style.setProperty('--lk-direction', direction > 0 ? '18px' : '-18px');
     pulse(root, 'lk-page-enter', 450);
-    const items = root.querySelectorAll('.hero-panel,.command-card,.stat-card,.insight-hero,.badge-card,.a-kpi');
+    const items = root.querySelectorAll('.journal-banner-copy,.chapter-head,.journal-profile,.journal-week,.command-card,.stat-card,.insight-hero,.badge-card,.a-kpi');
     [...items].slice(0, 16).forEach((node, i) => {
       node.style.setProperty('--lk-delay', `${Math.min(i * 35, 280)}ms`);
       pulse(node, 'lk-reveal', 950);
@@ -210,7 +210,7 @@
   function introImpact() {
     const intro = document.getElementById('intro');
     if (!intro || intro.style.display === 'none') return;
-    const center = point(intro.querySelector('.intro-v16-core'));
+    const center = point(intro.querySelector('.world-poster.is-selected .world-choice'));
     if (center) burst(center, intro.dataset.introU === 'sao' ? '#91f1ff' : '#bca5ff', 1.8);
   }
   function selectWorld(button) {
