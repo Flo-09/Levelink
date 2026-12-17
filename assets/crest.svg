@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 96" fill="none">
+ <defs>
+  <linearGradient id="a" x2=".28" y2="1"><stop stop-color="#fff"/><stop offset=".38" stop-color="#ccbafa"/><stop offset=".56" stop-color="#795be7"/><stop offset=".9" stop-color="#c1a8ff"/></linearGradient>
+  <linearGradient id="b" x2="1" y2="1"><stop stop-color="#64539a"/><stop offset=".55" stop-color="#2a2150"/><stop offset="1" stop-color="#100927"/></linearGradient>
+  <path id="wing" d="M31 38 1 21l8 17 20 9zm-3 13L9 42l8 13 13 5zm4 13-13-6 10 12 10 3z"/>
+ </defs>
+ <g fill="url(#a)"><use href="#wing"/><use href="#wing" transform="translate(110) scale(-1 1)"/></g>
+ <path d="M55 8 89 26l-5 36-29 28-29-28-5-36z" fill="#14132c" stroke="url(#a)" stroke-width="2"/>
+ <path d="M55 13 84 29l-5 31-24 23-24-23-5-31z" fill="url(#b)" stroke="#ae8aff" stroke-width="1.4"/>
+ <path d="m21 26 34-18 34 18-34-12zM26 62l29 28v-7zM84 62 55 90v-7z" fill="url(#a)"/>
+ <path d="m55 1 4 9 10 4-10 4-4 9-4-9-10-4 10-4z" fill="url(#a)"/><path d="m55 8 3 6-3 6-3-6z" fill="#fff"/>
+ <path d="m55 65 4 7-4 7-4-7z" fill="#b196ff"/>
+</svg>

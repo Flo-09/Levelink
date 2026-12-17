@@ -1,61 +1,52 @@
 # Levelink
 
-Levelink est un prototype d’application web qui transforme la progression personnelle en expérience RPG : les actions deviennent des quêtes, les efforts donnent de l’XP et la régularité fait évoluer le rang du joueur.
+[Ouvrir Levelink](https://flo-09.github.io/Levelink/)
 
-## Fonctionnalités principales
+Levelink transforme les habitudes du quotidien en quêtes. Choisis Solo Levelink ou Sword Art Online et gagne de l’XP en avançant à ton rythme. Les deux univers partagent le même journal.
 
-- Quêtes quotidiennes, tâches et séries de progression
-- Timers avec séries, pauses et mode allégé
-- XP, niveaux, rangs et boss de palier
-- Statistiques, analyse sur 90 jours, heatmap et palmarès
-- Build `STR · INT · WIL · AGI` et bouclier de Volonté
-- Deux univers visuels : Solo Levelink (inspiré de Solo Leveling) et Sword Art Online
-- Interface responsive avec animations adaptatives
-- Directeur de mission adaptatif : recommande la meilleure prochaine action selon les séries, la régularité, la durée et l'heure
-- Prologue illustré de 2,3 secondes, que l’on peut passer ou revoir dans les paramètres
-- Journal de quêtes avec recherche insensible aux accents, filtres et modèles personnalisables
-- Progression du joueur, calendrier hebdomadaire et guide interactif à la demande
-- Animations adaptatives, mode léger et prise en compte de la réduction des animations du système
+## Utilisation
 
-## Interface
+- Dans **Quêtes**, choisis l’un des six modèles ou crée ta propre séance. Choisis la durée de chaque série et le temps de repos. Tu peux lancer un chrono ou valider directement une séance déjà faite.
+- Le menu d’une quête permet de la modifier, de la raccourcir pour la journée ou de prendre un jour de repos par semaine. Une validation peut être annulée le jour même. L’annulation retire le montant enregistré lors de la validation, même après un changement d’univers.
+- Dans **Tâches**, crée et modifie des rappels qui reviennent chaque jour. Les tâches contribuent à l’attribut Intelligence.
+- **Stats**, **Palmarès** et **Analyse** rassemblent le calendrier, les séries, les distinctions et les tendances sur 90 jours. Les jours précédant la création d’une quête sont exclus des calculs lorsque sa date de création est connue.
+- Le profil affiche ton rang, tes attributs et ton activité de la semaine. Les défis personnels sont accessibles dès 50 XP et les boss se débloquent par paliers de 500 XP.
+- Les paramètres permettent de changer de nom ou d’univers, de revoir le guide, de régler le son et de réduire ou couper les animations.
 
-À la première ouverture de cette version, le prologue présente le monde sélectionné. Le bouton « Passer l’intro » et la touche Échap le ferment immédiatement. La préférence de réduction des animations donne accès directement au journal ou au choix initial. Ensuite, le journal s’ouvre dans le dernier univers choisi.
+## Garder sa progression
 
-Le journal rassemble les modèles de quêtes, le chronomètre et la progression du joueur. Le bouton d’options d’une quête permet de la modifier, de l’adapter ou de la supprimer. Sur téléphone, un balayage vers la gauche ouvre aussi ces actions.
+Les quêtes, les tâches, les historiques et l’XP restent dans le stockage local du navigateur. Il n’y a ni compte ni synchronisation entre appareils. Effacer les données du site peut supprimer la progression.
 
-Pour distribuer le projet, conservez `index.html`, `atlas.css`, `journal.css`, `legendary.css`, `legendary-motion.js` et le dossier `assets/` ensemble.
+Avant de changer de navigateur ou d’appareil, ouvre **Paramètres → Sauvegarde locale → Exporter**. Conserve le fichier JSON en lieu sûr. Il contient le nom du joueur, l’univers et la progression. Les préférences de l’appareil et les chronos en cours restent sur place.
 
-## Vérification
+Pour restaurer le fichier, arrête les chronos puis choisis **Importer**. Vérifie le résumé avant de confirmer. L’application conserve une copie locale du dernier état remplacé, accessible via **Annuler le dernier import**. Si un autre onglet modifie le journal, exporte tes changements avant de recharger la page.
 
-Les tests utilisent uniquement Node.js, sans installation de dépendances :
+## Sur téléphone et hors connexion
 
-```bash
-node --test tests/*.test.cjs
-```
+Sur un navigateur compatible, ouvre l’application en ligne et laisse le premier chargement se terminer. Après la mise en cache des ressources, tu peux rouvrir le journal hors connexion. Le menu du navigateur permet aussi d’ajouter Levelink à l’écran d’accueil.
 
-Ils vérifient la syntaxe, l’entrée et la relecture de l’intro, les commandes clavier, le mode sans animations, les courses entre récompenses, la fermeture des formulaires, la file des célébrations et le nettoyage des effets. Ces tests simulent les événements et l’état ; ils ne vérifient pas le rendu visuel ni la fluidité réelle dans un navigateur.
+Un chrono réduit ou en pause peut reprendre après rechargement dans le même onglet. Le calcul du temps tient compte des mises en veille. Le navigateur peut suspendre le son et la validation jusqu’au retour sur la page.
 
-## Lancer le prototype
+## Développement
 
-Le projet n’a pas besoin de compilation. Ouvrez directement `index.html` dans un navigateur moderne ou servez le dossier avec un serveur statique :
+Le projet utilise du HTML, du CSS et du JavaScript sans compilation. Les illustrations, polices et icônes sont hébergées avec l’application.
+
+Pour le lancer depuis la racine du dépôt, exécute la commande suivante puis ouvre [localhost sur le port 8080](http://localhost:8080/).
 
 ```bash
-python -m http.server 8080
+python3 -m http.server 8080
 ```
 
-Puis ouvrez `http://localhost:8080`.
+Pour exécuter les tests avec Node.js 20 ou plus récent, lance la commande suivante.
 
-## Stack
+```bash
+TZ=Europe/Paris node --test tests/*.test.cjs
+```
 
-- HTML, CSS et JavaScript vanilla
-- Canvas 2D pour les effets visuels
-- Lucide Icons
-- Stockage local du navigateur
+Les tests couvrent les calculs, les sauvegardes, les changements de jour, les chronos, les défis, le guide, les animations et une simulation du cache hors connexion. Complète ces vérifications dans un navigateur à plusieurs largeurs d’écran.
 
-## Données
+## Publication
 
-Les quêtes, tâches, historiques et XP sont enregistrés dans `localStorage`. Les univers sont uniquement des thèmes : changer d’univers conserve désormais la même progression.
+GitHub Pages publie la racine de la branche `main`. Les fichiers de l’application, le manifeste et le dossier `assets/` doivent être déployés ensemble. À chaque nouvelle version, mets à jour `release` dans `sw.js` et les paramètres de version dans `index.html`. Ajoute aussi toute nouvelle ressource hors connexion à la liste du cache. Après publication, ferme tous les onglets de Levelink puis rouvre le site pour activer une mise à jour en attente.
 
-## Statut
-
-Levelink est actuellement un prototype front-end. Il ne possède pas encore de compte utilisateur, de synchronisation multi-appareils ni de backend.
+Les licences des polices et des icônes Lucide sont conservées dans `assets/` et `assets/fonts/`.

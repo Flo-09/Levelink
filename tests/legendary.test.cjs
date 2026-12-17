@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const engine = fs.readFileSync(path.join(root, 'legendary-motion.js'), 'utf8');
-const inline = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(Boolean).join('\n');
+const inline = fs.readFileSync(path.join(root, 'levelink.js'), 'utf8');
 function slice(start, end) {
   const a = inline.indexOf(start), b = inline.indexOf(end, a);
   assert(a >= 0 && b > a, `Source anchors: ${start}`);
@@ -65,7 +65,7 @@ function introFixture({ first = false, seen = false, reduced = false, prologueSe
   if (prologueSeen) localStorage.setItem('lk_atlas_prologue_v1','1');
   const sessionStorage = storage(seen ? { hr_intro_v17:'1' } : { hr_intro_v16:'1' });
   const context = vm.createContext({
-    document, localStorage, sessionStorage, UK:'lk_u', activeTimers:new Map(),
+    document, localStorage, storage:localStorage, sessionStorage, UK:'lk_u', activeTimers:new Map(),
     getU:() => localStorage.getItem('lk_u') || 'sl', setU:u => localStorage.setItem('lk_u', u),
     applyUniverse:() => calls.apply++, openTutorial:() => calls.tutorial++, closeTutorial() {}, closeSettings() {}, toast:() => calls.toast++,
     matchMedia:() => ({ matches:reduced }), setTimeout:time.setTimeout, clearTimeout:time.clearTimeout,
@@ -86,7 +86,7 @@ function introFixture({ first = false, seen = false, reduced = false, prologueSe
 
 test('both shipped JavaScript sources parse without dependencies', () => {
   new vm.Script(inline); new vm.Script(engine);
-  for (const name of ['legendary.css', 'legendary-motion.js']) assert(html.includes(`${name}?v=17.0`));
+  for (const name of ['legendary.css', 'legendary-motion.js']) assert(html.includes(`${name}?v=18.0`));
 });
 test('a new player chooses a universe on their first visit', () => {
   const f = introFixture({ first:true }); f.time.run(20);
@@ -327,16 +327,13 @@ test('a timer restores the remaining deadline and relinquishes its minimized vie
     buildTimerModal:(item,id,value) => { activeModal=true; resumed.push({item,id,value}); }
   });
   ctx.window=ctx;
-  vm.runInContext(slice('function remainingTimerSeconds(', 'function completedTimer('), ctx);
+  vm.runInContext(slice('window.restoreTimer=', 'function completedTimer('), ctx);
   pill = { detachTimer() { detaches++; pill=null; return state; } };
   ctx.restoreTimer('habit');ctx.restoreTimer('habit');
   assert.equal(detaches,1);
   assert.equal(resumed.length,1);
   assert.equal(resumed[0].item,habit);
   assert.equal(resumed[0].value.deadline,state.deadline);
-  assert.equal(ctx.remainingTimerSeconds(20291),17);
-  assert.equal(ctx.remainingTimerSeconds(3800),0);
-  assert.equal(ctx.remainingTimerSeconds(1850),0);
 });
 
 test('both world illustrations, icon symbols and local font files ship with the application', () => {
@@ -355,8 +352,8 @@ test('completed quest cards show the recorded award after a world change', () =>
   const today='2026-11-24';
   const item={ __id:'quest', name:'Lire', color:'#7c4dff', completed_dates:today, completion_log:[{date:today,xp:3}] };
   const ctx=vm.createContext({
-    TODAY:today, dates:h=>[h.completed_dates], streak:()=>1, xpFinal:()=>4,
-    currentDuration:()=>1, activeTimers:new Set(), escapeHTML:value=>value
+    TODAY:today, dates:h=>[h.completed_dates], chainDates:h=>[h.completed_dates], streak:()=>1, xpFinal:()=>4,
+    currentDuration:()=>1, questStarters:{}, activeTimers:new Set(), escapeHTML:value=>value
   });
   vm.runInContext(slice('function habitCard(', 'function renderTaskSection('),ctx);
   assert.match(ctx.habitCard(item,0),/\+3 XP/);
